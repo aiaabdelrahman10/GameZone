@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | GameZone</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <nav>
+  <h1>🎮 GameZone</h1>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="category.html">Categories</a></li>
+    <li><a href="compare.html">Compare</a></li>
+    <li><a href="leaderboard.html">Leaderboard</a></li>
+    <li><a href="reviews.html">Reviews</a></li>
+    <li><a href="chat.html">Community</a></li>
+    <li><a href="feedback.html">Feedback</a></li>
+    <li><a href="login.html">Login</a></li>
+    <li><a href="about-us.html">About-Us</a></li>
+
+  </ul>
+</nav>
+  </header>
+
+  <section class="auth">
+    <h2>Create Account</h2>
+    <form id="registerForm">
+      <input type="text" placeholder="Username" required>
+      <input type="email" placeholder="Email" required>
+      <input type="password" placeholder="Password" required>
+      <input type="password" placeholder="Confirm Password" required>
+      <button type="submit" class="btn">Register</button>
+    </form>
+    <p>Already have an account? <a href="login.html">Login here</a></p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 GameZone</p>
+  </footer>
+
+ <!-- في ملف register.html -->
+<script>
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const username = document.querySelector('input[type="text"]').value;
+        const email = document.querySelector('input[type="email"]').value;
+        const password = document.querySelectorAll('input[type="password"]')[0].value;
+        const confirmPassword = document.querySelectorAll('input[type="password"]')[1].value;
+        
+        if (password !== confirmPassword) {
+            alert('Passwords do not match!');
+            return;
+        }
+        
+        // حفظ بيانات المستخدم في localStorage
+        const users = JSON.parse(localStorage.getItem('users')) || [];
+        
+        // التحقق من عدم وجود مستخدم بنفس البريد الإلكتروني
+        if (users.some(user => user.email === email)) {
+            alert('Email already registered!');
+            return;
+        }
+        
+        // إضافة المستخدم الجديد
+        users.push({ username, email, password });
+        localStorage.setItem('users', JSON.stringify(users));
+        
+        // إضافة سجل في نشاطات الأدمن
+        const adminActivities = JSON.parse(localStorage.getItem('adminActivities')) || [];
+        adminActivities.push({
+            time: new Date().toLocaleTimeString(),
+            action: 'User Registered',
+            user: username,
+            details: 'New account',
+            status: 'Active'
+        });
+        localStorage.setItem('adminActivities', JSON.stringify(adminActivities));
+        
+        alert('Registration successful! Please login.');
+        window.location.href = 'login.html';
+    });
+</script>
+</body>
+</html>

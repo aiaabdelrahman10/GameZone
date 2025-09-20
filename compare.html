@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compare Games | GameZone</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .compare-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    .compare-container {
+      display: flex;
+      gap: 2rem;
+      margin: 2rem 0;
+      flex-wrap: wrap;
+    }
+    .compare-game {
+      flex: 1;
+      min-width: 300px;
+      background: #1e1e1e;
+      padding: 1.5rem;
+      border-radius: 10px;
+      border: 1px solid #00ffcc33;
+    }
+    .compare-game img {
+      width: 100%;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+    .vs {
+      display: flex;
+      align-items: center;
+      font-size: 2rem;
+      font-weight: bold;
+      color: #00ffcc;
+    }
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 2rem;
+    }
+    .comparison-table th, .comparison-table td {
+      padding: 0.8rem;
+      text-align: left;
+      border-bottom: 1px solid #333;
+    }
+    .comparison-table th {
+      background: #1a1a1a;
+      color: #00ffcc;
+    }
+    .comparison-table tr:hover {
+      background: #252525;
+    }
+    .game-selector {
+      background: #252525;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+    .game-selector select {
+      width: 100%;
+      padding: 0.8rem;
+      background: #333;
+      color: white;
+      border: none;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+  <h1>🎮 GameZone</h1>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="category.html">Categories</a></li>
+    <li><a href="compare.html">Compare</a></li>
+    <li><a href="leaderboard.html">Leaderboard</a></li>
+    <li><a href="reviews.html">Reviews</a></li>
+    <li><a href="chat.html">Community</a></li>
+    <li><a href="feedback.html">Feedback</a></li>
+    <li><a href="login.html">Login</a></li>
+    <li><a href="about-us.html">About-Us</a></li>
+
+  </ul>
+</nav>
+  </header>
+
+  <section class="compare-section">
+    <h2>Compare Games</h2>
+    
+    <div class="compare-container">
+      <div class="compare-game" id="game1">
+        <div class="game-selector">
+          <h3>Select Game 1</h3>
+          <select id="selectGame1">
+            <option value="">-- Choose a game --</option>
+            <option value="1">Battle Storm</option>
+            <option value="2">Warzone X</option>
+            <option value="3">Super Kick</option>
+            <option value="4">BasketPro</option>
+            <option value="5">Lost Kingdom</option>
+            <option value="6">Jungle Quest</option>
+            <option value="7">Empire Builder</option>
+            <option value="8">Brain Wars</option>
+          </select>
+        </div>
+        <div id="game1Content">
+          <div class="select-game">
+            <h3>Game 1</h3>
+            <p>Please select a game from the dropdown</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="vs">VS</div>
+      
+      <div class="compare-game" id="game2">
+        <div class="game-selector">
+          <h3>Select Game 2</h3>
+          <select id="selectGame2">
+            <option value="">-- Choose a game --</option>
+            <option value="1">Battle Storm</option>
+            <option value="2">Warzone X</option>
+            <option value="3">Super Kick</option>
+            <option value="4">BasketPro</option>
+            <option value="5">Lost Kingdom</option>
+            <option value="6">Jungle Quest</option>
+            <option value="7">Empire Builder</option>
+            <option value="8">Brain Wars</option>
+          </select>
+        </div>
+        <div id="game2Content">
+          <div class="select-game">
+            <h3>Game 2</h3>
+            <p>Please select a game from the dropdown</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <table class="comparison-table" id="resultsTable">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th id="game1Header">Game 1</th>
+          <th id="game2Header">Game 2</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Genre</td>
+          <td id="game1Genre">-</td>
+          <td id="game2Genre">-</td>
+        </tr>
+        <tr>
+          <td>Release Date</td>
+          <td id="game1Release">-</td>
+          <td id="game2Release">-</td>
+        </tr>
+        <tr>
+          <td>Price</td>
+          <td id="game1Price">-</td>
+          <td id="game2Price">-</td>
+        </tr>
+        <tr>
+          <td>Rating</td>
+          <td id="game1Rating">-</td>
+          <td id="game2Rating">-</td>
+        </tr>
+        <tr>
+          <td>Players</td>
+          <td id="game1Players">-</td>
+          <td id="game2Players">-</td>
+        </tr>
+        <tr>
+          <td>File Size</td>
+          <td id="game1Size">-</td>
+          <td id="game2Size">-</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 GameZone</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // بيانات الألعاب
+    const games = {
+      '1': {
+        title: 'Battle Storm',
+        genre: 'Action',
+        release: '2025-03-15',
+        price: '$29.99',
+        rating: '4.7/5',
+        players: 'Single/Multiplayer',
+        size: '45GB',
+        image: 'assets/images/battle-storm-cover.jpg',
+        description: 'Intense FPS set in a dystopian future'
+      },
+      '2': {
+        title: 'Warzone X',
+        genre: 'Action',
+        release: '2025-04-22',
+        price: '$34.99',
+        rating: '4.6/5',
+        players: 'Multiplayer',
+        size: '60GB',
+        image: 'assets/images/warzone-x-cover.jpg',
+        description: 'Next-gen battle royale experience'
+      },
+      '3': {
+        title: 'Super Kick',
+        genre: 'Sports',
+        release: '2025-02-10',
+        price: '$24.99',
+        rating: '4.5/5',
+        players: '1-4 Players',
+        size: '30GB',
+        image: 'assets/images/super-kick-cover.jpg',
+        description: 'Arcade-style soccer with special moves'
+      },
+      '4': {
+        title: 'BasketPro',
+        genre: 'Sports',
+        release: '2025-05-18',
+        price: '$27.99',
+        rating: '4.4/5',
+        players: '1-4 Players',
+        size: '35GB',
+        image: 'assets/images/basketpro-cover.jpg',
+        description: 'Professional basketball simulation'
+      },
+      '5': {
+        title: 'Lost Kingdom',
+        genre: 'Adventure',
+        release: '2025-01-05',
+        price: '$39.99',
+        rating: '4.8/5',
+        players: 'Single Player',
+        size: '50GB',
+        image: 'assets/images/lost-kingdom-cover.jpg',
+        description: 'Open-world fantasy RPG'
+      },
+      '6': {
+        title: 'Jungle Quest',
+        genre: 'Adventure',
+        release: '2025-03-30',
+        price: '$19.99',
+        rating: '4.3/5',
+        players: 'Single Player',
+        size: '25GB',
+        image: 'assets/images/jungle-quest-cover.jpg',
+        description: 'Exploration game in mysterious jungles'
+      },
+      '7': {
+        title: 'Empire Builder',
+        genre: 'Strategy',
+        release: '2025-04-15',
+        price: '$29.99',
+        rating: '4.7/5',
+        players: 'Single/Multiplayer',
+        size: '20GB',
+        image: 'assets/images/empire-builder-cover.jpg',
+        description: 'Historical civilization building'
+      },
+      '8': {
+        title: 'Brain Wars',
+        genre: 'Strategy',
+        release: '2025-02-28',
+        price: '$22.99',
+        rating: '4.5/5',
+        players: '1-2 Players',
+        size: '10GB',
+        image: 'assets/images/brain-wars-cover.jpg',
+        description: 'Puzzle-based strategy game'
+      }
+    };
+
+    // معالجة اختيار الألعاب
+    document.getElementById('selectGame1').addEventListener('change', function() {
+      const gameId = this.value;
+      if (gameId) {
+        loadGameComparison('game1', gameId);
+      } else {
+        resetGameDisplay('game1');
+      }
+    });
+
+    document.getElementById('selectGame2').addEventListener('change', function() {
+      const gameId = this.value;
+      if (gameId) {
+        loadGameComparison('game2', gameId);
+      } else {
+        resetGameDisplay('game2');
+      }
+    });
+
+    // دالة لتحميل بيانات اللعبة وعرضها
+    function loadGameComparison(target, gameId) {
+      const game = games[gameId];
+      if (!game) return;
+
+      const container = document.getElementById(`${target}Content`);
+      container.innerHTML = `
+        <img src="${game.image}" alt="${game.title}">
+        <h3>${game.title}</h3>
+        <p>${game.genre} | ${game.release}</p>
+        <p>⭐ ${game.rating}</p>
+        <p>${game.price}</p>
+        <a href="details.html?id=${gameId}" class="btn">View Details</a>
+      `;
+
+      // تحديث جدول المقارنة
+      document.getElementById(`${target}Header`).textContent = game.title;
+      document.getElementById(`${target}Genre`).textContent = game.genre;
+      document.getElementById(`${target}Release`).textContent = game.release;
+      document.getElementById(`${target}Price`).textContent = game.price;
+      document.getElementById(`${target}Rating`).textContent = game.rating;
+      document.getElementById(`${target}Players`).textContent = game.players;
+      document.getElementById(`${target}Size`).textContent = game.size;
+    }
+
+    // دالة لإعادة تعيين عرض اللعبة
+    function resetGameDisplay(target) {
+      const container = document.getElementById(`${target}Content`);
+      container.innerHTML = `
+        <div class="select-game">
+          <h3>${target === 'game1' ? 'Game 1' : 'Game 2'}</h3>
+          <p>Please select a game from the dropdown</p>
+        </div>
+      `;
+
+      // إعادة تعيين جدول المقارنة
+      document.getElementById(`${target}Header`).textContent = target === 'game1' ? 'Game 1' : 'Game 2';
+      document.getElementById(`${target}Genre`).textContent = '-';
+      document.getElementById(`${target}Release`).textContent = '-';
+      document.getElementById(`${target}Price`).textContent = '-';
+      document.getElementById(`${target}Rating`).textContent = '-';
+      document.getElementById(`${target}Players`).textContent = '-';
+      document.getElementById(`${target}Size`).textContent = '-';
+    }
+
+    // منع اختيار نفس اللعبة في كلا القائمتين
+    document.getElementById('selectGame1').addEventListener('change', function() {
+      const game2Select = document.getElementById('selectGame2');
+      if (this.value === game2Select.value && this.value !== '') {
+        alert('Please select different games for comparison');
+        this.value = '';
+        resetGameDisplay('game1');
+      }
+    });
+
+    document.getElementById('selectGame2').addEventListener('change', function() {
+      const game1Select = document.getElementById('selectGame1');
+      if (this.value === game1Select.value && this.value !== '') {
+        alert('Please select different games for comparison');
+        this.value = '';
+        resetGameDisplay('game2');
+      }
+    });
+  </script>
+</body>
+</html>

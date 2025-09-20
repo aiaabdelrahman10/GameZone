@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Team | GameZone</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    :root {
+      --primary: #00ffcc;
+      --dark-bg: #121212;
+      --card-bg: #1e1e1e;
+      --header-bg: #1a1a1a;
+    }
+    
+    .team-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+      animation: fadeIn 0.5s ease;
+    }
+    
+    .team-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    
+    .team-title {
+      color: var(--primary);
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    
+    .team-subtitle {
+      color: #aaa;
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2.5rem;
+      margin-top: 3rem;
+    }
+    
+    .team-member {
+      background: var(--card-bg);
+      border-radius: 10px;
+      padding: 2rem;
+      text-align: center;
+      border: 1px solid rgba(0, 255, 204, 0.1);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .team-member:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 255, 204, 0.1);
+      border-color: rgba(0, 255, 204, 0.3);
+    }
+    
+    .member-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin: 0 auto 1.5rem;
+      border: 3px solid var(--primary);
+      object-fit: cover;
+      transition: all 0.3s ease;
+    }
+    
+    .team-member:hover .member-avatar {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(0, 255, 204, 0.3);
+    }
+    
+    .member-name {
+      color: white;
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+    
+    .member-position {
+      color: var(--primary);
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+      font-weight: 500;
+    }
+    
+    .member-divider {
+      width: 50px;
+      height: 2px;
+      background: rgba(0, 255, 204, 0.3);
+      margin: 0 auto 1.5rem;
+      transition: all 0.3s ease;
+    }
+    
+    .team-member:hover .member-divider {
+      width: 80px;
+      background: var(--primary);
+    }
+    
+    .highlight-frame {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      border: 2px solid var(--primary);
+      border-radius: 8px;
+      z-index: -1;
+      opacity: 0;
+      transition: all 0.4s ease;
+    }
+    
+    .team-member:hover .highlight-frame {
+      opacity: 0.5;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    @media (max-width: 768px) {
+      .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+      }
+      
+      .member-avatar {
+        width: 100px;
+        height: 100px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .team-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <h1>🎮 GameZone</h1>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="category.html">Categories</a></li>
+        <li><a href="compare.html">Compare</a></li>
+        <li><a href="leaderboard.html">Leaderboard</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="chat.html">Community</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
+        <li><a href="about-us.html">About-Us</a></li>
+
+        <li id="login-link"><a href="login.html">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="team-section">
+    <div class="team-header">
+      <h1 class="team-title"> Our professional Team</h1>
+      <p class="team-subtitle">The passionate minds behind GameZone's success</p>
+    </div>
+    
+    <div class="team-grid">
+      <!-- Team Member 1 -->
+      <div class="team-member">
+        <div class="highlight-frame"></div>
+        <img src="assets/images/shereen.jpg" alt="Shereen Haitham" class="member-avatar">
+        <h3 class="member-name">shereen Haitham</h3>
+        <p class="student-id"> 931230156 </p>
+        <div class="member-divider"></div>
+      </div>
+      
+      <!-- Team Member 2 -->
+      <div class="team-member">
+        <div class="highlight-frame"></div>
+        <img src="assets/images/ziad.jpg" alt="Ziad Sameh" class="member-avatar">
+        <h3 class="member-name">Ziad Sameh </h3>
+        <p class="student-id"> 932230068 </p>
+        <div class="member-divider"></div>
+      </div>
+      
+      <!-- Team Member 3 -->
+      <div class="team-member">
+        <div class="highlight-frame"></div>
+        <img src="assets/images/aya.jpg" alt="Aya AbdEl_rahman" class="member-avatar">
+        <h3 class="member-name">Aya AbdEl_rahman</h3>
+        <p class="student-id"> 932230040  </p>
+        <div class="member-divider"></div>
+      </div>
+      
+      <!-- Team Member 4 -->
+      <div class="team-member">
+        <div class="highlight-frame"></div>
+        <img src="assets/images/seif.jpg" alt="Seif Ali " class="member-avatar">
+        <h3 class="member-name">Seif Ali </h3>
+        <p class="student-id"> 933230033 </p>
+        <div class="member-divider"></div>
+      </div>
+
+      <!-- Team Member 5 -->
+      <div class="team-member">
+        <div class="highlight-frame"></div>
+        <img src="assets/images/rawan.jpg" alt="Rawan Mohamed " class="member-avatar">
+        <h3 class="member-name">Rawan Mohamed </h3>
+        <p class="student-id"> 931230114  </p>
+        <div class="member-divider"></div>
+      </div>
+
+
+      <!-- Team Member 6 -->
+      <div class="team-member">
+        <div class="highlight-frame"></div>
+        <img src="assets/images/roaa.jpg" alt="Roaa Reda" class="member-avatar">
+        <h3 class="member-name">Roaa Reda</h3>
+        <p class="student-id"> 931230118  </p>
+        <div class="member-divider"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 GameZone. All rights reserved.</p>
+  </footer>
+</body>
+</html>

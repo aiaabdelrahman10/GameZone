@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GameZone - Home</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* إضافة أنماط للرسائل الديناميكية */
+    .user-status {
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      text-align: center;
+      display: none; /* مخفي افتراضيًا */
+    }
+    .logged-in {
+      background-color: #4CAF50;
+      color: white;
+    }
+    .not-logged {
+      background-color: #f39c12;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <h1>🎮 GameZone</h1>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="category.html">Categories</a></li>
+        <li><a href="compare.html">Compare</a></li>
+        <li><a href="leaderboard.html">Leaderboard</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="chat.html">Community</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
+       <li><a href="about-us.html">About-Us</a></li>
+        <li id="login-link"><a href="login.html">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- رسالة ترحيب للمستخدم -->
+  <div id="user-message" class="user-status"></div>
+
+  <section class="hero">
+    <h2>Discover Your Next Adventure</h2>
+    <p>Explore hundreds of games across all genres</p>
+    <div class="cta-buttons">
+      <a href="category.html" class="btn">Browse Games</a>
+      <a href="register.html" class="btn secondary">Join Now</a>
+    </div>
+  </section>
+
+  <section class="featured-games">
+    <h3>Popular This Week</h3>
+    <div class="games-grid">
+      <div class="game-card">
+        <img src="assets/images/battle-storm-cover.jpg" alt="Battle Storm">
+        <h4>Battle Storm</h4>
+        <p>Action | ⭐4.7</p>
+        <a href="details.html?id=1" class="btn">View Details</a>
+      </div>
+      <div class="game-card">
+        <img src="assets/images/super-kick-cover.jpg" alt="Super Kick">
+        <h4>Super Kick</h4>
+        <p>Sports | ⭐4.5</p>
+        <a href="details.html?id=3" class="btn">View Details</a>
+      </div>
+      <div class="game-card">
+        <img src="assets/images/lost-kingdom-cover.jpg" alt="Lost Kingdom">
+        <h4>Lost Kingdom</h4>
+        <p>Adventure | ⭐4.8</p>
+        <a href="details.html?id=5" class="btn">View Details</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 GameZone. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="feedback.html">Feedback</a>
+      <a href="chat.html">Community</a>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const user = JSON.parse(localStorage.getItem('user'));
+      const userMessage = document.getElementById('user-message');
+      const loginLink = document.getElementById('login-link');
+
+      if (user) {
+        // إذا كان المستخدم مسجلاً
+        userMessage.textContent = `Welcome back, ${user.username}!`;
+        userMessage.className = 'user-status logged-in';
+        userMessage.style.display = 'block';
+        
+        // تغيير زر Login إلى Logout
+        loginLink.innerHTML = '<a href="#" id="logout-btn">Logout</a>';
+        
+        document.getElementById('logout-btn').addEventListener('click', function(e) {
+          e.preventDefault();
+          localStorage.removeItem('user');
+          window.location.href = 'index.html';
+        });
+      } else {
+        // إذا لم يكن مسجلاً
+        userMessage.textContent = 'Welcome guest! Please login for full features.';
+        userMessage.className = 'user-status not-logged';
+        userMessage.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>

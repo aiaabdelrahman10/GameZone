@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leaderboard | GameZone</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .leaderboard-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    .leaderboard-filters {
+      display: flex;
+      gap: 1rem;
+      margin: 1rem 0;
+      flex-wrap: wrap;
+    }
+    .leaderboard-filters select {
+      padding: 0.5rem 1rem;
+      background: #2a2a2a;
+      border: 1px solid #444;
+      border-radius: 4px;
+      color: white;
+      min-width: 200px;
+    }
+    .leaderboard-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+    .leaderboard-table th, .leaderboard-table td {
+      padding: 0.8rem;
+      text-align: left;
+      border-bottom: 1px solid #333;
+    }
+    .leaderboard-table th {
+      background: #1a1a1a;
+      color: #00ffcc;
+      position: sticky;
+      top: 0;
+    }
+    .leaderboard-table tr:nth-child(even) {
+      background: #1e1e1e;
+    }
+    .leaderboard-table tr:hover {
+      background: #252525;
+    }
+    .rank-1 {
+      color: #ffd700;
+      font-weight: bold;
+    }
+    .rank-2 {
+      color: #c0c0c0;
+      font-weight: bold;
+    }
+    .rank-3 {
+      color: #cd7f32;
+      font-weight: bold;
+    }
+    .player-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 0.5rem;
+      font-weight: bold;
+    }
+    .player-info {
+      display: flex;
+      align-items: center;
+    }
+    .medal-icon {
+      margin-right: 0.5rem;
+    }
+    .rank-1 .medal-icon {
+      color: #ffd700;
+    }
+    .rank-2 .medal-icon {
+      color: #c0c0c0;
+    }
+    .rank-3 .medal-icon {
+      color: #cd7f32;
+    }
+    .game-badge {
+      display: inline-block;
+      padding: 0.2rem 0.5rem;
+      background: #333;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      margin-left: 0.5rem;
+    }
+    .loading {
+      text-align: center;
+      padding: 2rem;
+      color: #aaa;
+    }
+    @media (max-width: 600px) {
+      .leaderboard-table {
+        font-size: 0.9rem;
+      }
+      .player-avatar {
+        width: 30px;
+        height: 30px;
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+  <h1>🎮 GameZone</h1>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="category.html">Categories</a></li>
+    <li><a href="compare.html">Compare</a></li>
+    <li><a href="leaderboard.html">Leaderboard</a></li>
+    <li><a href="reviews.html">Reviews</a></li>
+    <li><a href="chat.html">Community</a></li>
+    <li><a href="feedback.html">Feedback</a></li>
+    <li><a href="login.html">Login</a></li>
+    <li><a href="about-us.html">About-Us</a></li>
+
+  </ul>
+</nav>
+  </header>
+
+  <section class="leaderboard-section">
+    <h2>Top Players</h2>
+    
+    <div class="leaderboard-filters">
+      <select id="gameFilter">
+        <option value="all">All Games</option>
+        <option value="1">Battle Storm</option>
+        <option value="2">Warzone X</option>
+        <option value="3">Super Kick</option>
+        <option value="4">BasketPro</option>
+        <option value="5">Lost Kingdom</option>
+      </select>
+      <select id="timeFilter">
+        <option value="alltime">All Time</option>
+        <option value="monthly">This Month</option>
+        <option value="weekly">This Week</option>
+      </select>
+    </div>
+
+    <table class="leaderboard-table">
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Player</th>
+          <th>Score</th>
+          <th>Games Played</th>
+          <th>Win Rate</th>
+        </tr>
+      </thead>
+      <tbody id="leaderboardBody">
+        <tr>
+          <td colspan="5" class="loading">Loading leaderboard data...</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 GameZone</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // بيانات اللاعبين لكل لعبة
+      const leaderboardData = {
+        all: {
+          alltime: generateTopPlayers(10, true),
+          monthly: generateTopPlayers(10, false),
+          weekly: generateTopPlayers(10, false)
+        },
+        1: { // Battle Storm
+          alltime: generateTopPlayers(5, true, 'Battle Storm'),
+          monthly: generateTopPlayers(5, false, 'Battle Storm'),
+          weekly: generateTopPlayers(5, false, 'Battle Storm')
+        },
+        2: { // Warzone X
+          alltime: generateTopPlayers(5, true, 'Warzone X'),
+          monthly: generateTopPlayers(5, false, 'Warzone X'),
+          weekly: generateTopPlayers(5, false, 'Warzone X')
+        },
+        3: { // Super Kick
+          alltime: generateTopPlayers(5, true, 'Super Kick'),
+          monthly: generateTopPlayers(5, false, 'Super Kick'),
+          weekly: generateTopPlayers(5, false, 'Super Kick')
+        },
+        4: { // BasketPro
+          alltime: generateTopPlayers(5, true, 'BasketPro'),
+          monthly: generateTopPlayers(5, false, 'BasketPro'),
+          weekly: generateTopPlayers(5, false, 'BasketPro')
+        },
+        5: { // Lost Kingdom
+          alltime: generateTopPlayers(5, true, 'Lost Kingdom'),
+          monthly: generateTopPlayers(5, false, 'Lost Kingdom'),
+          weekly: generateTopPlayers(5, false, 'Lost Kingdom')
+        }
+      };
+
+      // فلترة الجدول عند تغيير الاختيارات
+      document.getElementById('gameFilter').addEventListener('change', updateLeaderboard);
+      document.getElementById('timeFilter').addEventListener('change', updateLeaderboard);
+
+      // تحديث الجدول لأول مرة
+      updateLeaderboard();
+
+      // دالة لتحديث الجدول حسب الفلتر
+      function updateLeaderboard() {
+        const gameFilter = document.getElementById('gameFilter').value;
+        const timeFilter = document.getElementById('timeFilter').value;
+        const leaderboardBody = document.getElementById('leaderboardBody');
+        
+        // عرض رسالة التحميل
+        leaderboardBody.innerHTML = '<tr><td colspan="5" class="loading">Loading leaderboard data...</td></tr>';
+        
+        // محاكاة جلب البيانات من السيرفر
+        setTimeout(() => {
+          const players = leaderboardData[gameFilter][timeFilter];
+          renderLeaderboard(players);
+        }, 500);
+      }
+
+      // دالة لعرض البيانات في الجدول
+      function renderLeaderboard(players) {
+        const leaderboardBody = document.getElementById('leaderboardBody');
+        leaderboardBody.innerHTML = '';
+
+        if (players.length === 0) {
+          leaderboardBody.innerHTML = '<tr><td colspan="5" class="loading">No players found for the selected filters.</td></tr>';
+          return;
+        }
+
+        players.forEach((player, index) => {
+          const row = document.createElement('tr');
+          
+          // تحديد كلاس الرتبة للأوائل
+          let rankClass = '';
+          if (index === 0) rankClass = 'rank-1';
+          else if (index === 1) rankClass = 'rank-2';
+          else if (index === 2) rankClass = 'rank-3';
+
+          // إضافة أيقونة ميدالية للأوائل
+          let medalIcon = '';
+          if (index < 3) {
+            medalIcon = `<i class="fas fa-medal medal-icon"></i>`;
+          }
+
+          row.innerHTML = `
+            <td class="${rankClass}">${medalIcon}${index + 1}</td>
+            <td>
+              <div class="player-info">
+                <div class="player-avatar" style="background: ${getRandomColor()}">${player.name.charAt(0)}</div>
+                <span>${player.name}</span>
+                ${player.game ? `<span class="game-badge">${player.game}</span>` : ''}
+              </div>
+            </td>
+            <td>${player.score.toLocaleString()}</td>
+            <td>${player.gamesPlayed}</td>
+            <td>${player.winRate}%</td>
+          `;
+          
+          leaderboardBody.appendChild(row);
+        });
+      }
+
+      // دالة لإنشاء بيانات لاعبيين عشوائية
+      function generateTopPlayers(count, allTime = true, game = null) {
+        const players = [];
+        const firstNames = ['Ziad', 'Seif', 'Aya', 'Roaa', 'Rawan', 'Ahmed', 'Sarah', 'Mohamed', 'Nour', 'Ali'];
+        const lastNames = ['TheBest', 'Pro', 'Master', 'Killer', 'Legend', 'Champion', 'Warrior', 'King', 'Queen', 'Sniper'];
+        
+        for (let i = 0; i < count; i++) {
+          const firstName = firstNames[Math.floor(Math.random() * firstNames.length)];
+          const lastName = lastNames[Math.floor(Math.random() * lastNames.length)];
+          
+          players.push({
+            name: `${firstName}${lastName}`,
+            score: allTime ? 
+                  Math.floor(Math.random() * 20000) + 5000 : 
+                  Math.floor(Math.random() * 5000) + 1000,
+            gamesPlayed: allTime ? 
+                        Math.floor(Math.random() * 200) + 50 : 
+                        Math.floor(Math.random() * 50) + 10,
+            winRate: Math.floor(Math.random() * 30) + 60,
+            game: game
+          });
+        }
+        
+        // ترتيب اللاعبين حسب النقاط
+        return players.sort((a, b) => b.score - a.score);
+      }
+
+      // دالة للحصول على لون عشوائي للصورة الرمزية
+      function getRandomColor() {
+        const colors = [
+          '#FF5733', '#33FF57', '#3357FF', '#F333FF', '#33FFF3',
+          '#FF33A1', '#A133FF', '#33FFA1', '#FF8C33', '#338CFF'
+        ];
+        return colors[Math.floor(Math.random() * colors.length)];
+      }
+    });
+  </script>
+</body>
+</html>

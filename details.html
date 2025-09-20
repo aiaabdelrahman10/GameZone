@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Details | GameZone</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .game-details {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    .game-header {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    .game-cover {
+      width: 300px;
+      border-radius: 10px;
+      border: 2px solid #00ffcc;
+    }
+    .game-info {
+      flex: 1;
+    }
+    .game-id {
+      background: #00ffcc;
+      color: #121212;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+    .game-meta {
+      margin: 1rem 0;
+    }
+    .game-meta span {
+      display: inline-block;
+      background: #333;
+      padding: 0.3rem 0.8rem;
+      border-radius: 4px;
+      margin-right: 0.5rem;
+      font-size: 0.9rem;
+    }
+    .game-actions {
+      margin-top: 1.5rem;
+      display: flex;
+      gap: 1rem;
+    }
+    .game-section {
+      margin: 2rem 0;
+    }
+    .system-requirements {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+    .req-item {
+      background: #1e1e1e;
+      padding: 1rem;
+      border-radius: 6px;
+    }
+    .media-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .media-gallery img {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid #333;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    .media-gallery img:hover {
+      transform: scale(1.03);
+    }
+    .btn {
+      padding: 0.8rem 1.5rem;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .btn-primary {
+      background: #00ffcc;
+      color: #121212;
+      border: none;
+    }
+    .btn-primary:hover {
+      background: #00e6b8;
+      transform: translateY(-2px);
+    }
+    .btn-secondary {
+      background: #333;
+      color: white;
+      border: 1px solid #555;
+    }
+    .btn-secondary:hover {
+      background: #444;
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: transparent;
+      color: #00ffcc;
+      border: 1px solid #00ffcc;
+    }
+    .btn-outline:hover {
+      background: rgba(0, 255, 204, 0.1);
+      transform: translateY(-2px);
+    }
+    .notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #00ffcc;
+      color: #121212;
+      padding: 1rem;
+      border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      display: none;
+      z-index: 1000;
+      animation: slideIn 0.3s ease-out;
+    }
+    @keyframes slideIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    @media (max-width: 768px) {
+      .game-header {
+        flex-direction: column;
+      }
+      .game-cover {
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto;
+      }
+      .game-actions {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+  <h1>🎮 GameZone</h1>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="category.html">Categories</a></li>
+    <li><a href="compare.html">Compare</a></li>
+    <li><a href="leaderboard.html">Leaderboard</a></li>
+    <li><a href="reviews.html">Reviews</a></li>
+    <li><a href="chat.html">Community</a></li>
+    <li><a href="feedback.html">Feedback</a></li>
+    <li><a href="login.html">Login</a></li>
+    <li><a href="about-us.html">About-Us</a></li>
+
+  </ul>
+</nav>
+  </header>
+
+  <div class="notification" id="notification"></div>
+
+  <div class="game-details">
+    <div class="game-header">
+      <img id="gameCover" src="assets/images/battle-storm-cover.jpg" alt="Game Cover" class="game-cover">
+      <div class="game-info">
+        <span class="game-id">ID: <span id="gameIdDisplay">1</span></span>
+        <h1 id="gameTitle">Battle Storm</h1>
+        <div class="game-meta">
+          <span id="gameCategory">Action</span>
+          <span id="gameRelease">2025-03-15</span>
+          <span id="gamePrice">$29.99</span>
+          <span id="gameRating">⭐ 4.7/5</span>
+        </div>
+        <p id="gameDescription" class="game-description">
+          Battle Storm is an intense first-person shooter set in a dystopian future where elite squads battle for control of scarce resources.
+        </p>
+        <div class="game-actions">
+          <button id="buyNowBtn" class="btn btn-primary">
+            <i class="fas fa-shopping-cart"></i> Buy Now
+          </button>
+          <button id="wishlistBtn" class="btn btn-secondary">
+            <i class="fas fa-heart"></i> Add to Wishlist
+          </button>
+          <a id="compareLink" href="compare.html?game1=1" class="btn btn-outline">
+            <i class="fas fa-exchange-alt"></i> Compare
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-section">
+      <h2>About This Game</h2>
+      <div id="gameAbout">
+        <p>Experience advanced tactical gameplay with stunning visuals. Choose from multiple character classes and engage in fast-paced combat across diverse maps. Battle Storm features:</p>
+        <ul>
+          <li>10+ unique character classes</li>
+          <li>15+ detailed maps</li>
+          <li>Advanced weapon customization</li>
+          <li>Competitive and cooperative modes</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="game-section">
+      <h2>System Requirements</h2>
+      <div class="system-requirements">
+        <div class="req-item">
+          <h3>Minimum</h3>
+          <ul id="minRequirements">
+            <li>OS: Windows 10 64-bit</li>
+            <li>Processor: Intel i5-10400F</li>
+            <li>Memory: 12GB RAM</li>
+            <li>Graphics: NVIDIA GTX 1660 Super</li>
+            <li>Storage: 45GB</li>
+          </ul>
+        </div>
+        <div class="req-item">
+          <h3>Recommended</h3>
+          <ul id="recRequirements">
+            <li>OS: Windows 11 64-bit</li>
+            <li>Processor: Intel i7-11700K</li>
+            <li>Memory: 16GB RAM</li>
+            <li>Graphics: NVIDIA RTX 3060</li>
+            <li>Storage: 45GB SSD</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-section">
+      <h2>Media</h2>
+      <div id="gameMedia" class="media-gallery">
+        <img src="assets/images/battle-storm-1.jpg" alt="Battle Storm Screenshot 1">
+        <img src="assets/images/battle-storm-2.jpg" alt="Battle Storm Screenshot 2">
+        <img src="assets/images/battle-storm-3.jpg" alt="Battle Storm Screenshot 3">
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 GameZone</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // عناصر الصفحة
+      const urlParams = new URLSearchParams(window.location.search);
+      const gameId = urlParams.get('id') || '1';
+      const buyNowBtn = document.getElementById('buyNowBtn');
+      const wishlistBtn = document.getElementById('wishlistBtn');
+      const compareLink = document.getElementById('compareLink');
+      const notification = document.getElementById('notification');
+      
+      // تحديث رابط المقارنة
+      compareLink.href = `compare.html?game1=${gameId}`;
+      document.getElementById('gameIdDisplay').textContent = gameId;
+      
+      // إظهار إشعار
+      function showNotification(message) {
+        notification.textContent = message;
+        notification.style.display = 'block';
+        setTimeout(() => {
+          notification.style.display = 'none';
+        }, 3000);
+      }
+      
+      // حدث شراء اللعبة
+      buyNowBtn.addEventListener('click', () => {
+        // هنا يمكنك إضافة منطق الدفع الفعلي
+        showNotification('Redirecting to checkout for Battle Storm...');
+        
+        // محاكاة عملية الدفع
+        setTimeout(() => {
+          const proceed = confirm('Do you want to proceed to checkout for Battle Storm?');
+          if (proceed) {
+            showNotification('Purchase completed! Thank you for buying Battle Storm.');
+            // هنا يمكنك توجيه المستخدم إلى صفحة الدفع الفعلية
+          }
+        }, 1000);
+      });
+      
+      // حدث إضافة إلى قائمة الرغبات
+      wishlistBtn.addEventListener('click', () => {
+        // الحصول على قائمة الرغبات من localStorage أو إنشائها إذا لم تكن موجودة
+        const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+        
+        // التحقق مما إذا كانت اللعبة موجودة بالفعل
+        const gameExists = wishlist.some(game => game.id === gameId);
+        
+        if (!gameExists) {
+          // إضافة اللعبة إلى قائمة الرغبات
+          wishlist.push({
+            id: gameId,
+            title: document.getElementById('gameTitle').textContent,
+            price: document.getElementById('gamePrice').textContent,
+            image: document.getElementById('gameCover').src
+          });
+          
+          localStorage.setItem('wishlist', JSON.stringify(wishlist));
+          showNotification('Battle Storm added to your wishlist!');
+          wishlistBtn.innerHTML = '<i class="fas fa-check"></i> In Wishlist';
+          wishlistBtn.classList.remove('btn-secondary');
+          wishlistBtn.classList.add('btn-outline');
+        } else {
+          showNotification('Battle Storm is already in your wishlist!');
+        }
+      });
+      
+      // التحقق من حالة قائمة الرغبات عند التحميل
+      function checkWishlistStatus() {
+        const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+        const gameExists = wishlist.some(game => game.id === gameId);
+        
+        if (gameExists) {
+          wishlistBtn.innerHTML = '<i class="fas fa-check"></i> In Wishlist';
+          wishlistBtn.classList.remove('btn-secondary');
+          wishlistBtn.classList.add('btn-outline');
+        }
+      }
+      
+      checkWishlistStatus();
+      
+      // تحديث رابط المقارنة عند تغيير اللعبة
+      if (gameId) {
+        compareLink.href = `compare.html?game1=${gameId}`;
+      }
+    });
+  </script>
+</body>
+</html>

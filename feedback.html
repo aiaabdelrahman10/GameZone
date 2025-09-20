@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback | GameZone</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .feedback-form {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: #1e1e1e;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+    
+    .feedback-form h2 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: #00ffcc;
+    }
+    
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: #f0f0f0;
+    }
+    
+    .form-group input[type="text"],
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.75rem;
+      background: #2a2a2a;
+      border: 1px solid #444;
+      border-radius: 4px;
+      color: #fff;
+      font-family: inherit;
+      transition: border-color 0.3s;
+    }
+    
+    .form-group input[type="text"]:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: #00ffcc;
+      outline: none;
+    }
+    
+    #feedbackText {
+      min-height: 150px;
+      resize: vertical;
+    }
+    
+    .feedback-type {
+      display: flex;
+      gap: 1rem;
+      margin: 1rem 0;
+      flex-wrap: wrap;
+    }
+    
+    .feedback-type input[type="radio"] {
+      display: none;
+    }
+    
+    .feedback-type label {
+      padding: 0.5rem 1rem;
+      background: #2a2a2a;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .feedback-type input[type="radio"]:checked + label {
+      background: #00ffcc;
+      color: #121212;
+    }
+    
+    .feedback-type label:hover {
+      background: #333;
+    }
+    
+    .screenshot-upload {
+      margin: 1.5rem 0;
+    }
+    
+    .screenshot-upload label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      color: #00ffcc;
+    }
+    
+    .screenshot-upload label:hover {
+      text-decoration: underline;
+    }
+    
+    .screenshot-upload input[type="file"] {
+      display: none;
+    }
+    
+    .screenshot-preview {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+    
+    .screenshot-preview .preview-item {
+      position: relative;
+    }
+    
+    .screenshot-preview img {
+      max-width: 150px;
+      max-height: 150px;
+      border-radius: 4px;
+      object-fit: cover;
+    }
+    
+    .screenshot-preview .remove-btn {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: #ff4444;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    
+    .btn {
+      background: #00ffcc;
+      color: #121212;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+      width: 100%;
+      font-size: 1rem;
+      margin-top: 1rem;
+    }
+    
+    .btn:hover {
+      background: #00e6b8;
+      transform: translateY(-2px);
+    }
+    
+    .btn:active {
+      transform: translateY(0);
+    }
+    
+    .char-counter {
+      text-align: right;
+      font-size: 0.8rem;
+      color: #888;
+      margin-top: 0.25rem;
+    }
+    
+    .success-message {
+      display: none;
+      background: rgba(0, 255, 204, 0.1);
+      border: 1px solid #00ffcc;
+      padding: 1rem;
+      border-radius: 4px;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    
+    @media (max-width: 600px) {
+      .feedback-form {
+        padding: 1.5rem;
+        margin: 1rem;
+      }
+      
+      .feedback-type {
+        gap: 0.5rem;
+      }
+      
+      .screenshot-preview img {
+        max-width: 100px;
+        max-height: 100px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+  <h1>🎮 GameZone</h1>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="category.html">Categories</a></li>
+    <li><a href="compare.html">Compare</a></li>
+    <li><a href="leaderboard.html">Leaderboard</a></li>
+    <li><a href="reviews.html">Reviews</a></li>
+    <li><a href="chat.html">Community</a></li>
+    <li><a href="feedback.html">Feedback</a></li>
+    <li><a href="login.html">Login</a></li>
+    <li><a href="about-us.html">About-Us</a></li>
+
+  </ul>
+</nav>
+  </header>
+
+  <section class="feedback-form">
+    <h2>Send Us Your Feedback</h2>
+    
+    <div class="success-message" id="successMessage">
+      <i class="fas fa-check-circle"></i> Thank you for your feedback! We will review it soon.
+    </div>
+    
+    <form id="feedbackForm">
+      <div class="form-group">
+        <label>Feedback Type</label>
+        <div class="feedback-type">
+          <input type="radio" id="typeSuggestion" name="feedbackType" value="suggestion" checked>
+          <label for="typeSuggestion"><i class="fas fa-lightbulb"></i> Suggestion</label>
+          
+          <input type="radio" id="typeBug" name="feedbackType" value="bug">
+          <label for="typeBug"><i class="fas fa-bug"></i> Bug Report</label>
+          
+          <input type="radio" id="typeComplaint" name="feedbackType" value="complaint">
+          <label for="typeComplaint"><i class="fas fa-exclamation-triangle"></i> Complaint</label>
+          
+          <input type="radio" id="typeOther" name="feedbackType" value="other">
+          <label for="typeOther"><i class="fas fa-comment-dots"></i> Other</label>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="feedbackSubject">Subject</label>
+        <input type="text" id="feedbackSubject" required placeholder="Briefly describe your feedback">
+      </div>
+      
+      <div class="form-group">
+        <label for="feedbackText">Your Feedback <span id="charCount">(0/500)</span></label>
+        <textarea id="feedbackText" required placeholder="Please provide detailed feedback..."></textarea>
+        <div class="char-counter"><span id="remainingChars">500</span> characters remaining</div>
+      </div>
+      
+      <div class="form-group">
+        <label for="feedbackGame">Related Game (Optional)</label>
+        <select id="feedbackGame">
+          <option value="">-- None --</option>
+          <option value="1">Battle Storm</option>
+          <option value="2">Warzone X</option>
+          <option value="3">Super Kick</option>
+          <option value="4">BasketPro</option>
+          <option value="5">Lost Kingdom</option>
+          <option value="6">Jungle Quest</option>
+          <option value="7">Empire Builder</option>
+          <option value="8">Brain Wars</option>
+        </select>
+      </div>
+      
+      <div class="screenshot-upload">
+        <label for="screenshotUpload">
+          <i class="fas fa-camera"></i> Attach Screenshots (Max 3)
+        </label>
+        <input type="file" id="screenshotUpload" accept="image/*" multiple>
+        <div class="screenshot-preview" id="screenshotPreview"></div>
+      </div>
+      
+      <button type="submit" class="btn">
+        <i class="fas fa-paper-plane"></i> Submit Feedback
+      </button>
+    </form>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 GameZone</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const feedbackText = document.getElementById('feedbackText');
+      const charCount = document.getElementById('charCount');
+      const remainingChars = document.getElementById('remainingChars');
+      const maxChars = 500;
+      
+      // Character counter for feedback text
+      feedbackText.addEventListener('input', function() {
+        const currentLength = this.value.length;
+        charCount.textContent = `(${currentLength}/${maxChars})`;
+        remainingChars.textContent = maxChars - currentLength;
+        
+        if (currentLength > maxChars) {
+          this.value = this.value.substring(0, maxChars);
+          remainingChars.textContent = 0;
+          charCount.textContent = `(${maxChars}/${maxChars})`;
+        }
+      });
+      
+      // Screenshot preview with remove functionality
+      document.getElementById('screenshotUpload').addEventListener('change', function(e) {
+        const preview = document.getElementById('screenshotPreview');
+        preview.innerHTML = '';
+        
+        if (this.files.length > 3) {
+          alert('You can only upload up to 3 screenshots!');
+          this.value = '';
+          return;
+        }
+        
+        for (let i = 0; i < this.files.length; i++) {
+          const file = this.files[i];
+          if (!file.type.match('image.*')) continue;
+          
+          const reader = new FileReader();
+          const previewItem = document.createElement('div');
+          previewItem.className = 'preview-item';
+          
+          reader.onload = function(e) {
+            const img = document.createElement('img');
+            img.src = e.target.result;
+            
+            const removeBtn = document.createElement('button');
+            removeBtn.className = 'remove-btn';
+            removeBtn.innerHTML = '&times;';
+            removeBtn.onclick = function() {
+              previewItem.remove();
+              // Remove the file from input
+              const files = Array.from(document.getElementById('screenshotUpload').files);
+              files.splice(i, 1);
+              
+              // Create new DataTransfer and set it as input files
+              const dataTransfer = new DataTransfer();
+              files.forEach(file => dataTransfer.items.add(file));
+              document.getElementById('screenshotUpload').files = dataTransfer.files;
+            };
+            
+            previewItem.appendChild(img);
+            previewItem.appendChild(removeBtn);
+            preview.appendChild(previewItem);
+          }
+          
+          reader.readAsDataURL(file);
+        }
+      });
+      
+      // Form submission with better feedback
+      document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Show success message
+        document.getElementById('successMessage').style.display = 'block';
+        
+        // Scroll to show the message
+        document.getElementById('successMessage').scrollIntoView({
+          behavior: 'smooth'
+        });
+        
+        // Reset form
+        this.reset();
+        document.getElementById('screenshotPreview').innerHTML = '';
+        document.getElementById('charCount').textContent = '(0/500)';
+        document.getElementById('remainingChars').textContent = '500';
+        
+        // Hide success message after 5 seconds
+        setTimeout(() => {
+          document.getElementById('successMessage').style.display = 'none';
+        }, 5000);
+      });
+    });
+  </script>
+</body>
+</html>
